@@ -1,12 +1,13 @@
 package services.dao;
 
-import config.JPAConexion;
+
+import util.JPAConexion;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import services.interfaces.ICRUD;
 
 import java.util.List;
-import java.util.SimpleTimeZone;
+
 
 public class MyDao implements ICRUD
 {
@@ -56,18 +57,23 @@ public class MyDao implements ICRUD
     }
 
     @Override
-    public <T> void delete(T entity)
-    {
+    public <T> void delete(T entity) {
         EntityManager em = JPAConexion.getEntityManager();
         try {
             em.getTransaction().begin();
-            em.remove(entity);
+            // Verifica si la entidad está administrada por este EntityManager
+            T managed = em.contains(entity) ? entity : em.merge(entity);
+            em.remove(managed);
             em.getTransaction().commit();
-        } catch (Exception ex){ex.printStackTrace();
-        em.getTransaction().rollback();}
-        finally{em.close();}
-
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            em.getTransaction().rollback();
+        } finally {
+            em.close();
+        }
     }
+
+
 
     @Override
     public <T> T findById(Integer id, Class<T> clazz)

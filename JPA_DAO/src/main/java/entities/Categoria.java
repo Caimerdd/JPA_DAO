@@ -6,17 +6,16 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "categorias")
-@Getter
-@Setter
+@Getter @Setter
 @NamedQueries({
-        @NamedQuery(name = "categorias.All", query = "select c from Categoria")
+        // faltaba el alias en el FROM
+        @NamedQuery(name = "categoriasAll", query = "select c from Categoria c")
 })
+public class Categoria {
 
-public class Categoria
-{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(name = "nombre_categoria", length = 100, nullable = false)
     private String nombre;

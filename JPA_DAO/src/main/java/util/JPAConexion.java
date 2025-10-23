@@ -1,7 +1,6 @@
-package config;
+package util;
 
 import jakarta.persistence.*;
-import jakarta.*;
 
 
 public class JPAConexion
